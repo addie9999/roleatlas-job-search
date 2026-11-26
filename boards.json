@@ -1,0 +1,24 @@
+{
+  "greenhouse": {
+    "stripe": "Stripe",
+    "cloudflare": "Cloudflare",
+    "databricks": "Databricks",
+    "postman": "Postman",
+    "coinbase": "Coinbase",
+    "elastic": "Elastic",
+    "gitlab": "GitLab",
+    "mongodb": "MongoDB",
+    "figma": "Figma",
+    "twilio": "Twilio"
+  },
+  "lever": {
+    "palantir": "Palantir",
+    "zoox": "Zoox",
+    "plaid": "Plaid"
+  },
+  "ashby": {
+    "ramp": "Ramp",
+    "linear": "Linear",
+    "notion": "Notion"
+  }
+}
