@@ -57,7 +57,7 @@ def details(j):
     title, desc = j["title"].lower(), j["description"].lower()
     senior = re.search(r"\b(senior|sr|staff|principal|lead|manager|director|head)\b",title)
     early = re.search(r"\b(junior|jr|graduate|intern(?:ship)?|entry.level|fresher|apprentice)\b",title)
-    early = early or re.search(r"\b(?:0\s*[--]\s*[12] years|new graduates?|fresh graduates?|no experience required)\b",desc)
+    early = early or re.search(r"\b(?:0\s*[-–]\s*[12] years|new graduates?|fresh graduates?|no experience required)\b",desc)
     yrs = set(re.findall(r"(?:class of|batch of|graduating in|graduates? of)\s*(20\d{2})",desc))
     yrs.update(re.findall(r"\b(20\d{2})\s+(?:graduates?|batch)\b",desc))
     return ("Senior" if senior else "Early career" if early else "Unspecified"), yrs

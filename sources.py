@@ -24,7 +24,7 @@ async def board(client, provider, slug, company):
             for x in rows:
                 location = x.get("categories",{}).get("location","")
                 if x.get("workplaceType") == "remote":
-                    location += " � Remote"
+                    location += " · Remote"
                 items.append(job(x["text"],company,location,x.get("descriptionPlain","")+" "+
                                  " ".join(plain(y.get("content","")) for y in x.get("lists",[])),
                                  x["hostedUrl"],"Lever"))
@@ -35,7 +35,7 @@ async def board(client, provider, slug, company):
     else:
         r = await client.get(f"https://api.ashbyhq.com/posting-api/job-board/{slug}")
         rows = r.raise_for_status().json()["jobs"]
-        items = [job(x["title"],company,(x.get("location") or "")+(" � Remote" if x.get("isRemote") else ""),
+        items = [job(x["title"],company,(x.get("location") or "")+(" · Remote" if x.get("isRemote") else ""),
                      x.get("descriptionPlain"),x["jobUrl"],"Ashby",x.get("publishedAt"))
                  for x in rows if x.get("isListed",True)]
     return [j for j in items if j]

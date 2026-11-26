@@ -19,9 +19,9 @@ function favoriteSkills(){
 }
 for(const [id,v] of Object.entries(prefs)){if(!$(id))continue;if($(id).type==='checkbox')$(id).checked=Boolean(v);else $(id).value=v;}
 function card(j){
-  const n=el('article','', 'card'),top=el('div','','row'),labels=el('div',j.sources.join(' � '),'src');
+  const n=el('article','', 'card'),top=el('div','','row'),labels=el('div',j.sources.join(' · '),'src');
   top.append(el('span',j.company||'Employer unspecified','org'),labels);
-  const h=el('h3');h.append(link(j.title,j.url));n.append(top,h,el('p',[j.location||'Location unspecified',j.level,j.posted].filter(Boolean).join(' � '),'meta'));
+  const h=el('h3');h.append(link(j.title,j.url));n.append(top,h,el('p',[j.location||'Location unspecified',j.level,j.posted].filter(Boolean).join(' · '),'meta'));
   if(j.evidence)n.append(el('q',j.evidence));
   if(j.matches.length||j.skills.length)n.append(el('p','Matched '+[...new Set([...j.matches,...j.skills])].join(', '),'note'));
   if($('year').value)n.append(el('p',j.years.length?'Graduation year in listing: '+j.years.join(', '):'Graduation year unspecified','note'));
@@ -35,7 +35,7 @@ function render(){
   $('count').textContent=Object.keys(saved).length;
   $('saved').classList.toggle('selected',view==='saved');$('discover').classList.toggle('selected',view==='discover');
   const rows=(view==='saved'?Object.values(saved):last?.jobs||[]).filter(j=>!hidden.includes(j.id));
-  $('heading').textContent=(view==='saved'?'Saved roles':'Matching roles')+' � '+rows.length;
+  $('heading').textContent=(view==='saved'?'Saved roles':'Matching roles')+' · '+rows.length;
   $('restore').hidden=!hidden.length;
   $('results').replaceChildren(...rows.map(card));
   if(!rows.length)$('results').append(el('p',view==='saved'?'Jobs you save will appear here.':'No matching indexed roles yet. Check the sources or broaden your preferences.'));
@@ -46,15 +46,15 @@ async function search(){
   const s=params();if(s.year&&!/^20\d{2}$/.test(s.year)){$('state').textContent='Enter a four-digit graduation year.';return;}
   const remembered=Object.fromEntries([...fields,'strict'].map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value]));
   persist('prefs',remembered);controller?.abort();controller=new AbortController();
-  const signal=controller.signal;view='discover';last=null;render();$('state').textContent='Searching.';$('speed').textContent='';
+  const signal=controller.signal;view='discover';last=null;render();$('state').textContent='Searching…';$('speed').textContent='';
   try{
     const r=await fetch('/api/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(s),signal});
     if(!r.ok)throw Error('Search request failed');
     const reader=r.body.getReader(),dec=new TextDecoder();let buf='',first=true;
     while(true){const {done,value}=await reader.read();if(done)break;buf+=dec.decode(value,{stream:true});let cut;
       while((cut=buf.indexOf('\n'))>=0){last=JSON.parse(buf.slice(0,cut));buf=buf.slice(cut+1);
-        if(first){$('speed').textContent='Index response � '+last.ms+' ms';first=false;}
-        $('state').textContent=Object.entries(last.providers).map(([k,v])=>k+' � '+v).join('   /   ');render();}
+        if(first){$('speed').textContent='Index response · '+last.ms+' ms';first=false;}
+        $('state').textContent=Object.entries(last.providers).map(([k,v])=>k+' · '+v).join('   /   ');render();}
     }
   }catch(e){if(!signal.aborted)$('state').textContent='Search unavailable. Please retry.';}
 }
@@ -63,8 +63,8 @@ async function status(){
   try{const r=await fetch('/api/status');if(!r.ok)return;const d=await r.json();
     $('coverage').textContent=d.indexed.toLocaleString()+' indexed openings';
     $('planner').hidden=!d.planner;
-    $('sources').replaceChildren(el('p','Brave Web � '+(d.brave?'enabled':'API key required')),el('p','Adzuna � '+(d.adzuna?'enabled':'API keys required')),
-      ...d.boards.map(b=>el('p',b.bucket+' � '+b.count+' � '+b.status+' � '+new Date(b.at*1000).toLocaleString())));
+    $('sources').replaceChildren(el('p','Brave Web · '+(d.brave?'enabled':'API key required')),el('p','Adzuna · '+(d.adzuna?'enabled':'API keys required')),
+      ...d.boards.map(b=>el('p',b.bucket+' · '+b.count+' · '+b.status+' · '+new Date(b.at*1000).toLocaleString())));
     if(indexed===0&&d.indexed>0&&view==='discover')search();
     indexed=d.indexed;
   }catch{$('coverage').textContent='Index status unavailable';}
