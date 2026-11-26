@@ -3,7 +3,7 @@
     "stripe": "Stripe",
     "cloudflare": "Cloudflare",
     "databricks": "Databricks",
-    "postman": "Postman",
+    "grafanalabs": "Grafana Labs",
     "coinbase": "Coinbase",
     "elastic": "Elastic",
     "gitlab": "GitLab",
@@ -13,10 +13,10 @@
   },
   "lever": {
     "palantir": "Palantir",
-    "zoox": "Zoox",
-    "plaid": "Plaid"
+    "zoox": "Zoox"
   },
   "ashby": {
+    "plaid": "Plaid",
     "ramp": "Ramp",
     "linear": "Linear",
     "notion": "Notion"
